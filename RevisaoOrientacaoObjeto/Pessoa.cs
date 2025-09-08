@@ -1,17 +1,22 @@
 ﻿namespace RevisaoOrientacaoObjeto
 {
-    public class Pessoa
+    public class Pessoa : Animal
     {
+        //construtor de Pessoa
+        public Pessoa(string nome)
+        {
+            Nome = nome;
+        }
         public string Nome { get; private set; }
         public string Sobrenome { get; set; }
-        public DateTime DataDeNascimento { get; set; }
-        public decimal Altura { get; set; }
         public string Cpf { get; set; }
         public string Rg { get; set; }
-        public decimal Peso { get; set; }
-        public char Genero { get; set; }
-        public bool Ativo { get; set; }
-
-
+        public void AtualizarNome(string nome)
+        {
+            if (!string.IsNullOrEmpty(nome) && nome.Length>= 3)
+            {
+                Nome = nome;
+            }
+        }
     }
 }
